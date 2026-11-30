@@ -32,10 +32,10 @@ public class DINOv2Attention: Module {
             .reshaped([B, N, 3, numHeads, headDim])
             .transposed(axes: [2, 0, 3, 1, 4])
         
-        // qkvReshaped is [3, B, numHeads, N, headDim]
-        let q = qkvReshaped[0]
-        let k = qkvReshaped[1]
-        let v = qkvReshaped[2]
+        // Range slices avoid scalar gathers with empty Metal index metadata.
+        let q = qkvReshaped[0..<1].squeezed(axis: 0)
+        let k = qkvReshaped[1..<2].squeezed(axis: 0)
+        let v = qkvReshaped[2..<3].squeezed(axis: 0)
         
         // SDPA expects [B, heads, T, D]; scale applied inside (do not pre-scale Q).
         let attnOut = MLXFast.scaledDotProductAttention(

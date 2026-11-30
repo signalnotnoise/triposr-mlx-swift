@@ -33,6 +33,7 @@ flowchart TD
 | Weight load and shape or unused-key checks | `Sources/TripoSRRuntime/TripoSRModel.swift:44-51` |
 | ImageNet mean, std, and preprocess | `Sources/TripoSRRuntime/TripoSRModel.swift:53-62` |
 | DINO forward and bilinear position resize | `Sources/TripoSRRuntime/DINOv2Model.swift:36-129` |
+| DINO attention Q, K, V range slices | `Sources/TripoSRRuntime/DINOv2Attention.swift:35-38` |
 | Image to triplanes | `Sources/TripoSRRuntime/TripoSRModel.swift:67-87` |
 | Triplane sample | `Sources/TripoSRRuntime/TripoSRRenderer.swift:84-126` |
 | NeRF MLP | `Sources/TripoSRRuntime/NeRFMLP.swift:5-39` |
