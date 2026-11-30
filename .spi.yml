@@ -1,6 +1,11 @@
 version: 1
 builder:
   configs:
+    - platform: macos-spm
+      documentation_targets: [TripoSRRuntime]
     - platform: macos-xcodebuild
       scheme: TripoSR-Package
-      documentation_targets: [TripoSRRuntime]
+    - platform: ios
+      scheme: TripoSR-Package
+    - platform: visionos
+      scheme: TripoSR-Package

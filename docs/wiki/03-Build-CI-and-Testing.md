@@ -6,7 +6,7 @@ Ranges are checked by content hash, not by commit ancestry. Router: [AGENTS.md](
 
 `Package.swift:1` declares Swift tools 6.2. Platforms are macOS 14, iOS 17, and visionOS 1 (`Package.swift:9-13`). Products are library `TripoSRRuntime` and executable `TripoSRCLI` (`Package.swift:14-22`).
 
-mlx-swift is `0.31.3..<0.31.5` (`Package.swift:24-28`). 0.31.5 and later require Swift tools 6.3. Do not resolve past 0.31.4 on this manifest. The M3 Max note says that machine's `xcodebuild` resolved 0.31.4 (`README.md:117`).
+mlx-swift is `0.31.3..<0.31.5` (`Package.swift:24-28`). 0.31.5 and later require Swift tools 6.3. Do not resolve past 0.31.4 on this manifest. The M3 Max note says that machine's `xcodebuild` resolved 0.31.4 (`README.md:122`).
 
 ## Metal library
 
@@ -17,7 +17,7 @@ xcodebuild build -scheme TripoSRCLI -destination 'platform=macOS' -skipPackagePl
 xcodebuild test -scheme TripoSR-Package -destination 'platform=macOS' -skipPackagePluginValidation -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
 ```
 
-The same commands are in `README.md:100-113`. CI uses them with an explicit derived-data path (`.github/workflows/ci.yml:42-58`).
+The same commands are in `README.md:105-118`. CI uses them with an explicit derived-data path (`.github/workflows/ci.yml:42-58`).
 
 ## CI
 
@@ -31,7 +31,7 @@ A separate Ubuntu job runs `python3 scripts/verify_docs.py`. That check does not
 
 `tripoSRPublishedWeightsURL` reads `TRIPOSR_WEIGHTS_PATH`, then `triposr_swift_ready.safetensors` and `triposr_weights/triposr_swift_ready.safetensors` (`Tests/TripoSRRuntimeTests/TripoSRRuntimeTests.swift#tripoSRPublishedWeightsURL`). It does not look up the string `TEST_RUNNER_TRIPOSR_WEIGHTS_PATH`.
 
-`README.md:119` records an `xcodebuild` observation: a shell `TRIPOSR_WEIGHTS_PATH` alone did not reach the test process, and the `TEST_RUNNER_` prefix did. To pass the path through `xcodebuild`, set `TEST_RUNNER_TRIPOSR_WEIGHTS_PATH`. The test process then sees `TRIPOSR_WEIGHTS_PATH`.
+`README.md:124` records an `xcodebuild` observation: a shell `TRIPOSR_WEIGHTS_PATH` alone did not reach the test process, and the `TEST_RUNNER_` prefix did. To pass the path through `xcodebuild`, set `TEST_RUNNER_TRIPOSR_WEIGHTS_PATH`. The test process then sees `TRIPOSR_WEIGHTS_PATH`.
 
 `loadWeightsFromPublishedFileWhenPresent` (`Tests/TripoSRRuntimeTests/TripoSRRuntimeTests.swift:108-118`) is skipped when the file is absent. When the file is present it only calls `loadWeights(from:)`. It does not run a forward pass.
 

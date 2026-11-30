@@ -266,7 +266,11 @@ def apply_symbol_to_entry(entry: dict, symbol: cites.Symbol) -> None:
     entry.pop("content_sha256", None)
 
 
-def fix_entries(entries: list[tuple[str, dict]], unresolved: list[str]) -> int:
+def fix_entries(
+    entries: list[tuple[str, dict]],
+    unresolved: list[str],
+    lock_shifts: list[tuple[str, int, int, int, int]],
+) -> int:
     changed = 0
     for label, entry in entries:
         rel = entry["file_path"]
@@ -288,11 +292,14 @@ def fix_entries(entries: list[tuple[str, dict]], unresolved: list[str]) -> int:
         if expected and (not in_range or current != expected):
             matches = cites.find_hash_windows(lines, expected, end - start + 1)
             if len(matches) == 1:
-                entry["line_start"], entry["line_end"] = matches[0]
+                new_start, new_end = matches[0]
+                print(f"retarget {label} {rel}:{start}-{end} -> {rel}:{new_start}-{new_end}")
+                if (new_end - new_start) == (end - start):
+                    lock_shifts.append((rel, start, end, new_start, new_end))
+                entry["line_start"], entry["line_end"] = new_start, new_end
                 entry["content_sha256"] = expected
-                start, end = matches[0]
-                print(f"retarget {label} {rel}:{start}-{end}")
                 changed += 1
+                continue
             elif len(matches) == 0:
                 # Content changed. Upgrade only if the (possibly stale) range
                 # still clearly names a symbol, or the original start line
@@ -333,7 +340,8 @@ def all_graph_entries(graph: dict) -> list[tuple[str, dict]]:
 
 def fix(graph: dict) -> int:
     unresolved: list[str] = []
-    graph_changes = fix_entries(all_graph_entries(graph), unresolved)
+    lock_shifts: list[tuple[str, int, int, int, int]] = []
+    graph_changes = fix_entries(all_graph_entries(graph), unresolved, lock_shifts)
     if graph_changes:
         print(f"updated {graph_changes} knowledge-graph entr(y/ies)")
 
@@ -349,8 +357,29 @@ def fix(graph: dict) -> int:
         start, end = cite.line_start, cite.line_end
         in_range = 1 <= start <= end <= len(lines)
         # Markdown line cites are not stored in a global hash table; they are
-        # locked by graph ranges. Retarget is therefore only a symbol upgrade
-        # or a no-op (graph --fix already moved locks).
+        # locked by graph ranges. When a hashed lock moves unchanged, shift
+        # cites that sat inside it by the same offset.
+        deltas = {
+            new_start - old_start
+            for rel, old_start, old_end, new_start, new_end in lock_shifts
+            if cite.path == rel and old_start <= start and end <= old_end
+        }
+        if len(deltas) > 1:
+            unresolved.append(
+                f"{key}: conflicting lock shifts {sorted(deltas)}; not guessing"
+            )
+            continue
+        if len(deltas) == 1:
+            delta = deltas.pop()
+            if delta != 0:
+                target = cites.Citation(
+                    path=cite.path, start=start + delta, end=end + delta
+                )
+                print(f"retarget {key} -> {target.key}")
+                replacements[key] = target.key
+                cite = target
+                start, end = target.line_start, target.line_end
+                in_range = 1 <= start <= end <= len(lines)
         if in_range:
             upgraded = upgrade_markdown(cite)
             if upgraded:

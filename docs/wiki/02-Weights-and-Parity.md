@@ -10,7 +10,7 @@ There is no key-renaming table in this repository. The file must already use Swi
 
 ## Canonical file
 
-Recorded in `README.md:121`, not vendored:
+Recorded in `README.md:126`, not vendored:
 
 - Name: `triposr_swift_ready.safetensors`
 - Bytes: 1,674,793,528
@@ -51,4 +51,4 @@ If either `.npy` file is missing, it throws and the message names the directory 
 
 The optional weights unit test only calls `loadWeights` and does not run a forward or `--parity` (`Tests/TripoSRRuntimeTests/TripoSRRuntimeTests.swift:104-118`).
 
-Bilinear position resize, which `--parity` is meant to compare, is `Sources/TripoSRRuntime/DINOv2Model.swift#DINOv2Model.interpolatePosEmbed`. The implementation is bilinear (`Sources/TripoSRRuntime/DINOv2Model.swift:99-126`). Line 66 of that file says "bicubic-ish bilinear". `README.md:150` says the Hugging Face ViT uses bicubic. This tree has no bicubic path.
+Bilinear position resize, which `--parity` is meant to compare, is `Sources/TripoSRRuntime/DINOv2Model.swift#DINOv2Model.interpolatePosEmbed`. The implementation is bilinear (`Sources/TripoSRRuntime/DINOv2Model.swift:99-126`). Line 66 of that file says "bicubic-ish bilinear". `README.md:155` says the Hugging Face ViT uses bicubic. This tree has no bicubic path.

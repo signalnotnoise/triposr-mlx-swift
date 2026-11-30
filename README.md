@@ -1,3 +1,6 @@
+[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fsignalnotnoise%2Ftriposr-mlx-swift%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/signalnotnoise/triposr-mlx-swift)
+[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fsignalnotnoise%2Ftriposr-mlx-swift%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/signalnotnoise/triposr-mlx-swift)
+
 `TripoSRRuntime` loads `triposr_swift_ready.safetensors` and runs an RGB image through an MLX Swift port of TripoSR, returning triplanes plus density and color. It does not extract a mesh.
 
 ## Install
@@ -90,6 +93,8 @@ To run the optional weight test, point `TRIPOSR_WEIGHTS_PATH` at the verified fi
 ## Platforms
 
 `Package.swift` declares macOS 14, iOS 17, and visionOS 1.
+
+The Swift Package Index also builds tvOS, watchOS, Linux, Wasm, and Android. tvOS currently succeeds, but it is not a declared or tested platform. watchOS, Linux, Wasm, and Android fail, which is expected for MLX and Metal.
 
 What this repository's CI actually runs: one macOS job on `macos-26`, using the image's default Xcode (Swift 6.2 or newer) and `xcodebuild`. The job builds `TripoSRCLI` and runs `TripoSRRuntimeTests`. It does not download the weights, so `loadWeightsFromPublishedFileWhenPresent` is skipped there. It does not build an iOS or visionOS destination.
 

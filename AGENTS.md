@@ -36,7 +36,7 @@ xcodebuild build -scheme TripoSRCLI -destination 'platform=macOS' -skipPackagePl
 xcodebuild test -scheme TripoSR-Package -destination 'platform=macOS' -skipPackagePluginValidation -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
 ```
 
-The optional weights test reads `TRIPOSR_WEIGHTS_PATH` (`Tests/TripoSRRuntimeTests/TripoSRRuntimeTests.swift#tripoSRPublishedWeightsURL`). Under `xcodebuild`, the README records that a bare shell variable did not reach the test process and that the `TEST_RUNNER_` prefix did (`README.md:119`). Example: `TEST_RUNNER_TRIPOSR_WEIGHTS_PATH=/path/to/triposr_swift_ready.safetensors`.
+The optional weights test reads `TRIPOSR_WEIGHTS_PATH` (`Tests/TripoSRRuntimeTests/TripoSRRuntimeTests.swift#tripoSRPublishedWeightsURL`). Under `xcodebuild`, the README records that a bare shell variable did not reach the test process and that the `TEST_RUNNER_` prefix did (`README.md:124`). Example: `TEST_RUNNER_TRIPOSR_WEIGHTS_PATH=/path/to/triposr_swift_ready.safetensors`.
 
 Check citations with `python3 scripts/verify_docs.py` before pushing and before tagging. If line-range citations fail because code moved, `python3 scripts/verify_docs.py --fix` retargets them when the hashed text still exists uniquely in the same file. See CONTRIBUTING.md.
 

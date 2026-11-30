@@ -46,6 +46,6 @@ flowchart TD
 | CLI nonzero-exit test | `Tests/TripoSRRuntimeTests/TripoSRCLIExitTests.swift:34-86` |
 | Package manifest | `Package.swift:1-46` |
 | macOS CI | `.github/workflows/ci.yml:16-58` |
-| M3 Max numbers, as recorded, not re-run here | `README.md:116-142` |
+| M3 Max numbers, as recorded, not re-run here | `README.md:121-147` |
 
 Wiki: [01 Architecture](wiki/01-Architecture-and-Dataflow.md), [02 Weights](wiki/02-Weights-and-Parity.md), [03 Build and CI](wiki/03-Build-CI-and-Testing.md), [04 Memory](wiki/04-Memory-and-Performance.md).
