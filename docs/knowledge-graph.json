@@ -846,8 +846,8 @@
       "kind": "file",
       "target": "docs",
       "file_path": "README.md",
-      "line_start": 100,
-      "line_end": 163,
+      "line_start": 105,
+      "line_end": 168,
       "summary": "Local xcodebuild commands and the recorded M3 Max run. Not re-measured by CI.",
       "anchor": "xcodebuild build",
       "content_sha256": "649602e59d5bbc5d2994c933731be9a7b0e3ab9341948687ff688382249cd910"

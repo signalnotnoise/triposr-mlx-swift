@@ -20,7 +20,7 @@ Cited ranges are locked by `content_sha256` in [knowledge-graph.json](knowledge-
 
 `loadWeights(from:)` loads a safetensors file and calls `update` with `verify: [.shapeMismatch, .noUnusedKeys]` (`Sources/TripoSRRuntime/TripoSRModel.swift#TripoSRModel.loadWeights`). This repository does not contain a tensor key-mapping table. Keys must already match the Swift module parameter names.
 
-Canonical file recorded in the README: `triposr_swift_ready.safetensors`, 1,674,793,528 bytes, Hub commit `76f3028746d0b5f39b6ba0205ede9e28835f106d`, SHA-256 `83563625f39180f505a3ccb855e67b59b65989f6545015672465d7487c4bc2cb` (`README.md:121`). Do not commit it. `.gitignore:12-13` ignores `*.safetensors` and `triposr_weights/`.
+Canonical file recorded in the README: `triposr_swift_ready.safetensors`, 1,674,793,528 bytes, Hub commit `76f3028746d0b5f39b6ba0205ede9e28835f106d`, SHA-256 `83563625f39180f505a3ccb855e67b59b65989f6545015672465d7487c4bc2cb` (`README.md:126`). Do not commit it. `.gitignore:12-13` ignores `*.safetensors` and `triposr_weights/`.
 
 `TripoSRCLI` search order (`Sources/TripoSRCLI/main.swift#resolveWeights`):
 
@@ -37,7 +37,7 @@ Smoke with no file throws `CLIError.weightsNotFound` before the model is built a
 
 ## Positional embeddings
 
-`interpolatePosEmbed` is a manual bilinear resize (`Sources/TripoSRRuntime/DINOv2Model.swift:99-126`). The comment on `Sources/TripoSRRuntime/DINOv2Model.swift:66` calls that resize "bicubic-ish bilinear". The README says the Hugging Face ViT uses bicubic interpolation (`README.md:150`). There is no bicubic implementation in this repository.
+`interpolatePosEmbed` is a manual bilinear resize (`Sources/TripoSRRuntime/DINOv2Model.swift:99-126`). The comment on `Sources/TripoSRRuntime/DINOv2Model.swift:66` calls that resize "bicubic-ish bilinear". The README says the Hugging Face ViT uses bicubic interpolation (`README.md:155`). There is no bicubic implementation in this repository.
 
 `--parity` is a real flag (`Sources/TripoSRCLI/main.swift:227`). It expects `image.npy` and `positions.npy` in the parity directory (`Sources/TripoSRCLI/main.swift:137-138`). If either file is missing, it throws `CLIError.parityInputsMissing` and names that directory (`Sources/TripoSRCLI/main.swift:139-142`). If the weights are missing, it throws `CLIError.weightsNotFound` (`Sources/TripoSRCLI/main.swift:143-145`). Both print `Failed:` and exit nonzero (`Sources/TripoSRCLI/main.swift:234-240`). This repository does not contain the script that writes those `.npy` files. Do not change the bilinear resize without a parity comparison that actually has those inputs.
 
@@ -45,6 +45,6 @@ Smoke with no file throws `CLIError.weightsNotFound` before the model is built a
 
 `runSmoke` sets `Memory.cacheLimit` to `512 * 1024 * 1024` (`Sources/TripoSRCLI/main.swift:203`). `runParityDump` sets `256 * 1024 * 1024` (`Sources/TripoSRCLI/main.swift:131`). The library does not set a cache limit.
 
-This package does not batch point queries. `queryTriplane` evaluates the positions tensor it is given in one call (`Sources/TripoSRRuntime/TripoSRRenderer.swift#TripoSRRenderer.queryTriplane`). The 8192-point batches and the 128^3 grid are a local harness recorded in `README.md:131-138`, outside this package. Do not treat 8192 as a constant in `Sources/`.
+This package does not batch point queries. `queryTriplane` evaluates the positions tensor it is given in one call (`Sources/TripoSRRuntime/TripoSRRenderer.swift#TripoSRRenderer.queryTriplane`). The 8192-point batches and the 128^3 grid are a local harness recorded in `README.md:136-143`, outside this package. Do not treat 8192 as a constant in `Sources/`.
 
 `LRMTransformer1D` calls `eval` after every block (`Sources/TripoSRRuntime/LRMTransformer1D.swift:53-57`). That is the in-tree guard against fusing the 16-layer attention, not a point batch size.
