@@ -22,6 +22,8 @@ Ranges are checked by content hash, not by commit ancestry. Index: [knowledge-gr
 5. `detokenize` (`Sources/TripoSRRuntime/Triplane1DTokenizer.swift#Triplane1DTokenizer.detokenize`) restores `[B, 3, 32, 32, 1024]`.
 6. `TriplaneUpsampleNetwork` (`Sources/TripoSRRuntime/TriplaneUpsampleNetwork.swift#TriplaneUpsampleNetwork.callAsFunction`) doubles the spatial size and writes 40 channels: `[B, 3, 64, 64, 40]`.
 
+DINO attention selects Q, K, and V with one-element ranges and squeezes axis 0 to preserve the head layout and avoid scalar gathers on Metal (`Sources/TripoSRRuntime/DINOv2Attention.swift:35-38`).
+
 DINO pieces: `DINOv2PatchEmbed` (`Sources/TripoSRRuntime/DINOv2PatchEmbed.swift#DINOv2PatchEmbed`), `DINOv2Layer` (`Sources/TripoSRRuntime/DINOv2Layer.swift#DINOv2Layer`), `DINOv2Attention` (`Sources/TripoSRRuntime/DINOv2Attention.swift#DINOv2Attention`), `DINOv2MLP` (`Sources/TripoSRRuntime/DINOv2MLP.swift#DINOv2MLP`). LRM pieces: `LRMBasicTransformerBlock` (`Sources/TripoSRRuntime/LRMBasicTransformerBlock.swift#LRMBasicTransformerBlock`), `LRMAttention` (`Sources/TripoSRRuntime/LRMAttention.swift#LRMAttention`), `LRMFeedForward` (`Sources/TripoSRRuntime/LRMFeedForward.swift#LRMFeedForward`).
 
 Position resize is bilinear. Details are in [02-Weights-and-Parity.md](02-Weights-and-Parity.md).

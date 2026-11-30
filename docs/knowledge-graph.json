@@ -219,7 +219,7 @@
       "line_end": 54,
       "summary": "Source file, 54 lines at verified_commit.",
       "anchor": "import Foundation",
-      "content_sha256": "2c10f58642662f36f7f5369b70fa565736c5d0cd37ed1c61ea90bdc12228f959"
+      "content_sha256": "dfa4893cef857e7c94dc6320f32aaa604c62306ae07e75775579cee920ac89fa"
     },
     {
       "id": "file.Sources/TripoSRRuntime/DINOv2Layer.swift",
