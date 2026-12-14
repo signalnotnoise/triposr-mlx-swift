@@ -23,7 +23,7 @@ jobs:
       - name: Show Xcode and Swift
         run: |
           set -euo pipefail
-          xcode-select -p
+          sudo xcode-select -s /Applications/Xcode_26.5.app/Contents/Developer
           xcodebuild -version
           swift --version
 

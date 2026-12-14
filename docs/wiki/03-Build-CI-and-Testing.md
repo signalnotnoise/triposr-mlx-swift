@@ -4,9 +4,9 @@ Ranges are checked by content hash, not by commit ancestry. Router: [AGENTS.md](
 
 ## Package pin
 
-`Package.swift:1` declares Swift tools 6.2. Platforms are macOS 14, iOS 17, and visionOS 1 (`Package.swift:9-13`). Products are library `TripoSRRuntime` and executable `TripoSRCLI` (`Package.swift:14-22`).
+`Package.swift:1` declares Swift tools 6.3. Platforms are macOS 14, iOS 17, and visionOS 1 (`Package.swift:9-13`). Products are library `TripoSRRuntime` and executable `TripoSRCLI` (`Package.swift:14-22`).
 
-mlx-swift is `0.31.3..<0.31.5` (`Package.swift:24-28`). 0.31.5 and later require Swift tools 6.3. Do not resolve past 0.31.4 on this manifest. The M3 Max note says that machine's `xcodebuild` resolved 0.31.4 (`README.md:122`).
+The MLX Swift dependency accepts patch releases in `0.33.1..<0.34.0` (`Package.swift:24-28`).
 
 ## Metal library
 
@@ -21,7 +21,7 @@ The same commands are in `README.md:105-118`. CI uses them with an explicit deri
 
 ## CI
 
-The Metal job is named `macOS build and test` and runs on `macos-26` (`.github/workflows/ci.yml:16-18`). That job, through `.github/workflows/ci.yml:58`, shows Xcode and Swift, ensures the Metal toolchain, lists schemes, builds `TripoSRCLI`, then tests `TripoSR-Package`. A later Ubuntu job runs `python3 scripts/verify_docs.py`, then copies the tree into a fresh one-commit repository and runs the verifier again so a squash merge cannot revive an ancestry check.
+The Metal job is named `macOS build and test` and runs on `macos-26` (`.github/workflows/ci.yml:16-18`). That job, through `.github/workflows/ci.yml:58`, selects Xcode 26.5 and prints the toolchain versions, ensures the Metal toolchain, lists schemes, builds `TripoSRCLI`, then tests `TripoSR-Package`. A later Ubuntu job runs `python3 scripts/verify_docs.py`, then copies the tree into a fresh one-commit repository and runs the verifier again so a squash merge cannot revive an ancestry check.
 
 A separate Ubuntu job runs `python3 scripts/verify_docs.py`. That check does not compile MLX.
 

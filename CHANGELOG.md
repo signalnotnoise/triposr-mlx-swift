@@ -2,10 +2,18 @@
 
 All notable changes to this package are documented in this file.
 
-The format is based on Keep a Changelog. The package is tagged
-v0.1.0.
+The format is based on Keep a Changelog.
 
-## [Unreleased]
+## [0.2.0]
+
+- Require Swift tools 6.3 and MLX Swift `0.33.1..<0.34.0`.
+- Select Xcode 26.5 for macOS CI.
+
+## [0.1.1]
+
+- Avoid scalar gathers during DINOv2 attention on Metal.
+
+## [0.1.0]
 
 ### Added
 

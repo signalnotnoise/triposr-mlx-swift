@@ -44,7 +44,7 @@ flowchart TD
 | Published-weights test, load only | `Tests/TripoSRRuntimeTests/TripoSRRuntimeTests.swift:108-118` |
 | Env var the test actually reads | `Tests/TripoSRRuntimeTests/TripoSRRuntimeTests.swift#tripoSRPublishedWeightsURL` |
 | CLI nonzero-exit test | `Tests/TripoSRRuntimeTests/TripoSRCLIExitTests.swift:34-86` |
-| Package manifest | `Package.swift:1-46` |
+| Swift tools 6.3 and MLX Swift 0.33.x requirement | `Package.swift:1-46` |
 | macOS CI | `.github/workflows/ci.yml:16-58` |
 | M3 Max numbers, as recorded, not re-run here | `README.md:121-147` |
 

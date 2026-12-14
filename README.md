@@ -5,10 +5,10 @@
 
 ## Install
 
-This package is tagged v0.1.0. The package identity is the repository name.
+This package is tagged v0.2.0. The package identity is the repository name.
 
 ```swift
-// swift-tools-version: 6.2
+// swift-tools-version: 6.3
 import PackageDescription
 
 let package = Package(
@@ -19,7 +19,7 @@ let package = Package(
         .visionOS(.v1),
     ],
     dependencies: [
-        .package(url: "https://github.com/signalnotnoise/triposr-mlx-swift.git", from: "0.1.0"),
+        .package(url: "https://github.com/signalnotnoise/triposr-mlx-swift.git", from: "0.2.0"),
     ],
     targets: [
         .target(
@@ -39,7 +39,7 @@ Products:
 | `TripoSRRuntime` | Library. Import this. |
 | `TripoSRCLI` | Executable. Smoke forward pass and optional parity dump. |
 
-`mlx-swift` is capped at `0.31.3..<0.31.5` in `Package.swift`. The source package's lockfile selected `0.31.3`, and `0.31.4` is the last release that still builds with this manifest. Starting with `0.31.5`, `mlx-swift` sets `swift-tools-version` to 6.3. This package stays on Swift tools 6.2, so the range stops before `0.31.5` and SwiftPM will not select a dependency this manifest cannot resolve.
+TripoSR 0.2.0 requires Swift tools 6.3 and accepts MLX Swift versions from 0.33.1 up to the next minor release (exclusive).
 
 ## Usage
 
@@ -96,7 +96,7 @@ To run the optional weight test, point `TRIPOSR_WEIGHTS_PATH` at the verified fi
 
 The Swift Package Index also builds tvOS, watchOS, Linux, Wasm, and Android. tvOS currently succeeds, but it is not a declared or tested platform. watchOS, Linux, Wasm, and Android fail, which is expected for MLX and Metal.
 
-What this repository's CI actually runs: one macOS job on `macos-26`, using the image's default Xcode (Swift 6.2 or newer) and `xcodebuild`. The job builds `TripoSRCLI` and runs `TripoSRRuntimeTests`. It does not download the weights, so `loadWeightsFromPublishedFileWhenPresent` is skipped there. It does not build an iOS or visionOS destination.
+What this repository's CI actually runs: one macOS job on `macos-26`, using Xcode 26.5 and `xcodebuild`. The job builds `TripoSRCLI` and runs `TripoSRRuntimeTests`. It does not download the weights, so `loadWeightsFromPublishedFileWhenPresent` is skipped there. It does not build an iOS or visionOS destination.
 
 `swift build` and `swift test` are not the CI path. mlx-swift compiles Metal shaders and bundles `default.metallib` through Xcode. The unit tests set the MLX default device to CPU, and they still need that Metal library to load.
 

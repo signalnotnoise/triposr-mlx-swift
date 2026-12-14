@@ -1,4 +1,4 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 6.3
 import PackageDescription
 
 // Standalone package for the TripoSR MLX runtime.
@@ -22,9 +22,9 @@ let package = Package(
         ),
     ],
     dependencies: [
-        // Source lockfile pin. mlx-swift 0.31.5 and later set
-        // swift-tools-version 6.3, which this manifest does not require.
-        .package(url: "https://github.com/ml-explore/mlx-swift", "0.31.3"..<"0.31.5"),
+        // Accept patch updates in the MLX Swift 0.33 series.
+        // 0.33.1 is the minimum supported release.
+        .package(url: "https://github.com/ml-explore/mlx-swift", "0.33.1"..<"0.34.0"),
     ],
     targets: [
         .target(

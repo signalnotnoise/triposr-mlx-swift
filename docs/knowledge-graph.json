@@ -5,8 +5,8 @@
     "verified_commit": "f4287ee74d639a72d8376667f5ba35a4fdd3e9f3",
     "verified_commit_meaning": "Informational only. scripts/verify_docs.py does not resolve this commit and does not require it to be an ancestor of HEAD, so a squash or rebase merge does not fail the check. Each cited range is locked by content_sha256 of those exact lines in the working tree. This value is the branch tip that was current before the parity-exit edit; main.swift and TripoSRCLIExitTests.swift ranges were re-read after that edit.",
     "generated_at": "2026-11-26",
-    "swift_tools_version": "6.2",
-    "mlx_swift_constraint": "0.31.3..<0.31.5",
+    "swift_tools_version": "6.3",
+    "mlx_swift_constraint": "0.33.1..<0.34.0",
     "actor_count": 0,
     "protocol_count": 0,
     "mismatches_with_requested_wording": [
@@ -131,14 +131,14 @@
           "line_start": 16,
           "line_end": 58,
           "anchor": "runs-on: macos-26",
-          "content_sha256": "85c7ec6648ca75dbce84836aeed50e86d5f475fd8b15d82fe352eb6f2c878448"
+          "content_sha256": "358b798cdc84c8e205fcecd195d1fff6da19f0b9338987b653a47596c383a7bb"
         },
         {
           "file_path": "Package.swift",
           "line_start": 1,
           "line_end": 46,
-          "anchor": "swift-tools-version: 6.2",
-          "content_sha256": "1c72d8f0aeed862f58401d53b30a3d76fff93ce740ff62920be9171577db9d2d"
+          "anchor": "swift-tools-version: 6.3",
+          "content_sha256": "c19dbc7b6e5c6e156defee625062a7f233c158ff4605f6e3b8f97627200281f1"
         }
       ]
     }

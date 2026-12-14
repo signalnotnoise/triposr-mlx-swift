@@ -6,7 +6,7 @@ Cited ranges are locked by `content_sha256` in [knowledge-graph.json](knowledge-
 
 ## Swift tools and mlx-swift
 
-`Package.swift:1` is `swift-tools-version: 6.2`. The mlx-swift requirement is `0.31.3..<0.31.5` (`Package.swift:24-28`). Release 0.31.5 and later set Swift tools 6.3, which this manifest does not require. Do not bump mlx-swift past 0.31.4 while the tools version stays 6.2.
+`Package.swift:1` declares Swift tools 6.3. The MLX Swift requirement is `0.33.1..<0.34.0` (`Package.swift:24-28`).
 
 ## Tensor layout
 
